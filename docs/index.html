@@ -14,14 +14,90 @@
 .unit .subtotal:last-child .name{color:var(--unit-text);font-weight:700}
 .unit .subtotal:last-child output{background:var(--unit-head);color:white;border-color:var(--unit-head)}
 @media(max-width:480px){.unit{padding:0 10px 10px}.unit h2{margin:0 -10px 10px;padding:12px 10px}.unit .row{grid-template-columns:minmax(0,1fr) 48px 76px}}
-</style></head><body><main><header><h1>Simulador de<br>promedio</h1><p>Cálculo 1 · UPC · 1FCE0084 · Ciclo 2026-25-B</p></header>
-<form id="form" novalidate><button class="reset" type="reset">Restablecer notas ↻</button><p class="note">Ingresa tus notas en las casillas blancas. Los resultados aparecen automáticamente. Una casilla vacía significa que la nota aún no se conoce.</p>
+
+/* Distribución adaptable: una lista por sección, aprovechando la ventana. */
+body{background:#f1f1f2}
+main{width:100%;max-width:none;min-height:100vh;margin:0;padding:22px clamp(14px,2.2vw,42px);}
+header p{margin:8px 0 12px}
+#form{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 18px;grid-area:toolbar}
+.toolbar .reset{order:2;margin:0 0 0 auto;padding:6px 0}.toolbar .note{order:1;margin:0;flex:1 1 300px}
+.unit{margin:0;min-width:0}.unit-dd1{grid-area:dd1}.unit-dd2{grid-area:dd2}
+.exam-column{grid-area:exam;display:grid;gap:14px;min-width:0}
+.panel{min-width:0;padding:14px 16px 10px;background:#fafafa;border:1px solid var(--line);border-radius:8px}
+.final{grid-area:final}.final .row{margin-bottom:3px}.final output{height:38px;font-size:21px}.final .button{margin:8px 0}
+.row{grid-template-columns:minmax(0,1fr) 56px 82px;min-height:36px}.row label,.row .name{font-size:13px;line-height:1.25}
+.weight,input[type=number],output{min-height:30px;height:30px}.weight{padding:5px 2px}input[type=number]{font-size:15px;padding:4px 2px}
+.subtotal{margin:5px 0 8px}.unit h3{margin:9px 0 4px;padding-top:8px}.unit .subtotal:last-child{margin-top:8px;padding-top:8px}.unit h2{margin-bottom:7px}
+details{margin:7px 0}.note{line-height:1.4}.status{padding:5px 0}.rules{margin-top:20px}.rules p{break-inside:avoid}
+#form{grid-template-areas:"toolbar" "dd1" "dd2" "exam" "final"}
+@media(min-width:760px){
+ #form{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"toolbar toolbar" "dd1 dd2" "exam final"}
+ .rules{columns:2;column-gap:28px}.rules h2{column-span:all}
+}
+@media(min-width:1150px){
+ #form{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"toolbar toolbar toolbar" "dd1 dd2 exam" "final final exam";grid-template-rows:auto auto 1fr}
+ .final{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 20px;align-items:center}.final h2,.final .status,.final .button,.final .note{grid-column:1/-1}.final .row{margin:0}.final .button{max-width:320px;margin:5px auto;width:100%}.final .note{margin:2px 0}
+ .rules{columns:3}
+}
+@media(max-width:480px){main{padding:16px 10px}.unit .row,.row{grid-template-columns:minmax(0,1fr) 48px 76px}.panel{padding:12px 10px}.toolbar .reset{order:0}.toolbar .note{flex-basis:100%}}
+@media print{#form{display:block}.unit,.panel{margin-bottom:10px;break-inside:avoid}.rules{columns:1}}
+/* Vista compacta: todos los campos de cálculo quedan a la vista. */
+main{padding:8px 14px;min-height:100vh}
+header{display:flex;align-items:center;gap:14px;min-height:82px;margin:0 110px 6px 0}
+.brand-mark{display:flex;flex:none;width:120px;height:82px;flex-direction:column;align-items:center;justify-content:center;color:#ed1425}
+.brand-logo{display:block;width:88px;height:59px;object-fit:contain}
+.brand-mark span{font:italic 700 12px Georgia,serif;white-space:nowrap}
+header h1{font-size:22px;line-height:1.1}
+header p{margin:3px 0 0;font-size:12px}
+.toolbar{position:absolute;top:20px;right:14px}
+.toolbar .note{display:none}
+.toolbar .reset{margin:0;font-size:12px}
+#form{gap:8px;grid-template-areas:"dd1" "dd2" "exam" "final"}
+.unit,.panel{padding-bottom:8px}
+.unit{padding:0 11px 8px}
+.unit h2{margin:0 -11px 5px;padding:8px 11px;font-size:14px}
+.unit h3{margin:6px 0 3px;padding-top:6px;font-size:12px}
+.panel{padding:9px 11px 7px}
+.panel h2{font-size:15px;margin:0 0 5px}
+.row{grid-template-columns:minmax(0,1fr) 42px 64px;min-height:28px}
+.row label,.row .name{font-size:12px;line-height:1.12}
+.weight,input[type=number],output{height:27px;min-height:27px}
+.weight{font-size:11px;padding:5px 1px}
+input[type=number],output{font-size:14px;padding:3px 1px}
+.subtotal{margin:4px 0 5px}
+.subtotal output{font-size:15px}
+.unit .subtotal:last-child{margin:6px 0 0;padding-top:5px}
+.exam-column{gap:8px}
+.options{margin:5px 0;padding:5px 0;border-top:1px solid var(--line)}
+.options h3{font-size:12px;line-height:1.15;margin:0 0 4px;color:var(--purple)}
+.options select{font-size:12px;padding:4px 6px}
+.check{font-size:11px;line-height:1.15;margin:2px 0 4px}
+.status{font-size:11px;line-height:1.2;padding:4px 0}
+.note{font-size:11px;line-height:1.15;margin:3px 0}
+.final{display:block}
+.final .row{margin:0 0 3px}
+.final output{height:27px;font-size:15px}
+.final #pf{height:38px;font-size:23px}
+.final .button{font-size:13px;padding:7px;margin:5px 0}
+.rules{columns:1;margin:5px 0 0;font-size:12px}
+.rules summary{font-weight:700;color:var(--purple);cursor:pointer}
+.rules p{margin:5px 0}
+.foot{margin:2px 0 0;padding-top:3px;font-size:10px}
+@media(min-width:760px){#form{grid-template-areas:"dd1 dd2" "exam final"}.rules{columns:1}}
+@media(min-width:1150px){#form{grid-template-columns:1.04fr 1.04fr 1fr .92fr;grid-template-areas:"dd1 dd2 exam final";grid-template-rows:auto;align-items:start}.final{display:block}.final h2,.final .status,.final .button,.final .note{grid-column:auto}.final .button{max-width:none}.rules{columns:1}}
+@media(min-width:1300px){#form{grid-template-columns:1fr 1fr .94fr 1.02fr .9fr;grid-template-areas:"dd1 dd2 accum exam final"}#form>.exam-column{display:contents}.exam-column>.panel:first-child{grid-area:accum}.exam-column>.panel:last-child{grid-area:exam}}
+@media(max-width:759px){header{margin-right:0}.toolbar{position:static;grid-area:auto;justify-content:flex-end}.brand-mark{width:105px}}
+@media(max-width:480px){header h1{font-size:19px}.row,.unit .row{grid-template-columns:minmax(0,1fr) 48px 70px}.panel{padding:9px}.unit{padding:0 9px 8px}.unit h2{margin:0 -9px 5px;padding:8px 9px}}
+@media print{#form{display:block}.unit,.panel{margin-bottom:8px}.rules{display:block}}
+</style></head><body><main><header><div class="brand-mark"><img class="brand-logo" src="logo.svg" alt="Símbolo rojo"><span>exígete, y no jodas</span></div><div><h1>Simulador de promedio</h1><p>Cálculo 1 · UPC · 1FCE0084 · Ciclo 2026-25-B</p></div></header>
+<form id="form" novalidate><div class="toolbar"><button class="reset" type="reset">Restablecer notas ↻</button><p class="note">Ingresa tus notas en las casillas blancas. Los resultados aparecen automáticamente. Una casilla vacía significa que la nota aún no se conoce.</p></div>
 <section class="unit unit-dd1"><h2>1. Nota de desempeño 1 (DD1)</h2>
 <div class="row"><label for="c1">Control de aprendizaje 1</label><span class="weight">20%</span><input id="c1" type="number" min="0" max="20" step="any"></div>
 <div class="row"><label for="rc1">RC1 – Parte 1</label><span class="weight">/20</span><input id="rc1" type="number" min="0" max="20" step="any"></div>
 <div class="row"><label for="p12">Conocimientos – Parte 2</label><span class="weight">/20</span><input id="p12" type="number" min="0" max="20" step="any"></div>
 <div class="row subtotal"><span class="name">Evaluación de unidad 1 (EU1)</span><span class="weight">60%</span><output id="eu1">—</output></div>
-<details><summary>Ponderación de EU1 (verificar con docente)</summary><p>El plan contiene dos fórmulas distintas. Por defecto se aplica la de la página 3, también visible en la sección de la semana 3.</p><select id="eu1mode" aria-label="Fórmula de EU1"><option value="0.6">60% RC1 + 40% conocimientos</option><option value="0.4">40% RC1 + 60% conocimientos</option></select></details>
+<div class="options"><h3>Fórmula EU1 (confirmar con docente)</h3><select id="eu1mode" aria-label="Fórmula de EU1"><option value="0.6">60% RC1 + 40% conocimientos</option><option value="0.4">40% RC1 + 60% conocimientos</option></select></div>
 <h3>Evaluación actitudinal 1</h3>
 <div id="auto1"></div>
 <div class="row"><label for="aad1">Sesiones AAD asistidas</label><span class="weight">0–3</span><input id="aad1" type="number" min="0" max="3" step="1" value="0"></div>
@@ -37,23 +113,23 @@
 <div class="row"><label for="aad2">Sesiones AAD asistidas</label><span class="weight">0–3</span><input id="aad2" type="number" min="0" max="3" step="1" value="0"></div>
 <div class="row subtotal"><span class="name">Actitudinal 2 (EA2)</span><span class="weight">20%</span><output id="ea2">—</output></div>
 <div class="row subtotal"><span class="name">Nota DD2</span><span class="weight">/20</span><output id="dd2">—</output></div></section>
-<section><h2>3. Acumulado y exoneración</h2>
-<details><summary>Usar notas DD oficiales (opcional)</summary><p>Si ya tienes las notas DD1 o DD2 publicadas, ingrésalas aquí para reemplazar el cálculo de esa unidad.</p><div class="row"><label for="override1">DD1 publicada</label><span class="weight">/20</span><input id="override1" type="number" min="0" max="20" step="any" placeholder="Opcional"></div><div class="row"><label for="override2">DD2 publicada</label><span class="weight">/20</span><input id="override2" type="number" min="0" max="20" step="any" placeholder="Opcional"></div></details>
+<div class="exam-column"><section class="panel"><h2>3. Acumulado y exoneración</h2>
+<div class="options"><h3>Notas DD oficiales (opcional)</h3><div class="row"><label for="override1">DD1 publicada</label><span class="weight">/20</span><input id="override1" type="number" min="0" max="20" step="any" placeholder="Opcional"></div><div class="row"><label for="override2">DD2 publicada</label><span class="weight">/20</span><input id="override2" type="number" min="0" max="20" step="any" placeholder="Opcional"></div></div>
 <div class="row"><span class="name">Aporte de DD1</span><span class="weight">20%</span><output id="a1">—</output></div>
 <div class="row"><span class="name">Aporte de DD2</span><span class="weight">50%</span><output id="a2">—</output></div>
 <div class="row subtotal"><span class="name">Acumulado antes del EF</span><span class="weight">/14</span><output id="acum">—</output></div>
-<div id="exon" class="status neutral" aria-live="polite">Pendiente de notas.</div><p class="note">Exoneración referencial: acumulado ≥ 12.5, según la indicación del docente comunicada por el estudiante. No aparece en el PDF. Confirmar si se aplica solo a DD1 + DD2 y cómo se registra ZB en caso de exoneración.</p></section>
-<section><h2>4. Evaluación final (ZB)</h2>
+<div id="exon" class="status neutral" aria-live="polite">Pendiente de notas.</div><p class="note">Exoneración referencial: confirmar con el docente.</p></section>
+<section class="panel"><h2>4. Evaluación final (ZB)</h2>
 <div class="row"><span class="name">Aporte de RC1</span><span class="weight">10%</span><output id="r1">—</output></div>
 <div class="row"><span class="name">Aporte de RC2</span><span class="weight">10%</span><output id="r2">—</output></div>
 <div class="row"><label for="rc3">RC3 – Evaluación final escrita</label><span class="weight">/4</span><input id="rc3" type="number" min="0" max="4" step="any"></div>
 <div class="row subtotal"><span class="name">EF1 / TF1 – Parte 1</span><span class="weight">/8</span><output id="tf1">—</output></div>
 <div class="row"><label for="tf2">EF2 / TF2 – Oral final</label><span class="weight">/12</span><input id="tf2" type="number" min="0" max="12" step="any"></div>
-<details><summary>Bono Forms (opcional)</summary><label class="check"><input id="eligible" type="checkbox"> Participé en al menos el 50% de los Forms</label><div class="row"><label for="forms">Nota de Forms</label><span class="weight">/20</span><input id="forms" type="number" min="0" max="20" step="any"></div><p class="note">Bono: 5% de la nota de Forms, si cumples la participación mínima.</p></details>
+<div class="options"><h3>Bono Forms (opcional)</h3><label class="check"><input id="eligible" type="checkbox"> Participé en al menos el 50% de los Forms</label><div class="row"><label for="forms">Nota de Forms</label><span class="weight">/20</span><input id="forms" type="number" min="0" max="20" step="any"></div></div>
 <div class="row subtotal"><span class="name">Nota del examen final (ZB)</span><span class="weight">/20</span><output id="zb">—</output></div>
-<div class="row"><span class="name">Oral mínimo para aprobar</span><span class="weight">/12</span><output id="minoral">—</output></div><p class="note" id="minhint">Completa el acumulado y la parte escrita.</p></section>
-<section class="final"><h2>5. Promedio final</h2><div class="row"><span class="name">Nota DD1</span><span class="weight">20%</span><output id="fdd1">—</output></div><div class="row"><span class="name">Nota DD2</span><span class="weight">50%</span><output id="fdd2">—</output></div><div class="row"><span class="name">Nota ZB</span><span class="weight">30%</span><output id="fzb">—</output></div><div class="row"><span class="name">Promedio simulado</span><span class="weight">/20</span><output id="pf">—</output></div><div id="result" class="status neutral" aria-live="polite">Pendiente de notas.</div><button type="submit" class="button">Simular promedio</button><p class="note">Nota mínima aprobatoria: 12.5. Se compara el valor sin redondear. El simulador es referencial; no reemplaza la nota oficial.</p></section>
-</form><section class="rules"><h2>¿Cómo se calculan las notas?</h2><p><strong>DD1:</strong> 0.20 × Control 1 + 0.60 × EU1 + 0.20 × EA1. La fórmula EU1 de la página 3 es 0.60 × RC1 + 0.40 × conocimientos. El recuadro de la página 1 invierte esos pesos; puedes elegir la alternativa.</p><p><strong>DD2:</strong> 0.20 × Control 2 + 0.60 × EU2 + 0.20 × EA2. P1 = 0.40 × RC2; EU2 = P1 × (Oral / 12) + Oral.</p><p><strong>Actitudinal:</strong> promedio de tres autoevaluaciones de la unidad + 0.5 por cada AAD asistida (máximo 1.5 de bono). Se supone un tope de 20 para las notas con bono, también para ZB; el PDF no especifica expresamente el tope.</p><p><strong>Acumulado:</strong> 0.20 × DD1 + 0.50 × DD2. La exoneración referencial usa 12.5 conforme a la indicación comunicada del docente, no a una regla escrita del PDF.</p><p><strong>EF1 (TF1):</strong> 0.10 × RC1 + 0.10 × RC2 + RC3. RC3 vale hasta 4 puntos. <strong>EF2 (TF2):</strong> oral hasta 12 puntos.</p><p><strong>ZB:</strong> TF1 × (TF2 / 12) + TF2 + bono Forms, cuando corresponde. Sin bono, si el oral es 0, ZB es 0. La fórmula ordinaria no establece cómo calcular ZB si el alumno está exonerado.</p><p><strong>Promedio final:</strong> 0.20 × DD1 + 0.50 × DD2 + 0.30 × ZB.</p></section><p class="foot">Fuente: Plan calendario de Cálculo 1, modalidad virtual, ciclo 2026-25-B, páginas 1–3. Simulador independiente, no oficial de la UPC.</p></main>
+<div class="row"><span class="name">Oral mínimo para aprobar</span><span class="weight">/12</span><output id="minoral">—</output></div><p class="note" id="minhint">Completa el acumulado y la parte escrita.</p></section></div>
+<section class="final panel"><h2>5. Promedio final</h2><div class="row"><span class="name">Nota DD1</span><span class="weight">20%</span><output id="fdd1">—</output></div><div class="row"><span class="name">Nota DD2</span><span class="weight">50%</span><output id="fdd2">—</output></div><div class="row"><span class="name">Nota ZB</span><span class="weight">30%</span><output id="fzb">—</output></div><div class="row"><span class="name">Promedio simulado</span><span class="weight">/20</span><output id="pf">—</output></div><div id="result" class="status neutral" aria-live="polite">Pendiente de notas.</div><button type="submit" class="button">Simular promedio</button><p class="note">Nota mínima aprobatoria: 12.5. Se compara el valor sin redondear. El simulador es referencial; no reemplaza la nota oficial.</p></section>
+</form><details class="rules"><summary>¿Cómo se calculan las notas? · Ver fórmulas y supuestos</summary><p><strong>DD1:</strong> 0.20 × Control 1 + 0.60 × EU1 + 0.20 × EA1. La fórmula EU1 de la página 3 es 0.60 × RC1 + 0.40 × conocimientos. El recuadro de la página 1 invierte esos pesos; puedes elegir la alternativa.</p><p><strong>DD2:</strong> 0.20 × Control 2 + 0.60 × EU2 + 0.20 × EA2. P1 = 0.40 × RC2; EU2 = P1 × (Oral / 12) + Oral.</p><p><strong>Actitudinal:</strong> promedio de tres autoevaluaciones de la unidad + 0.5 por cada AAD asistida (máximo 1.5 de bono). Se supone un tope de 20 para las notas con bono, también para ZB; el PDF no especifica expresamente el tope.</p><p><strong>Acumulado:</strong> 0.20 × DD1 + 0.50 × DD2. La exoneración referencial usa 12.5 conforme a la indicación comunicada del docente, no a una regla escrita del PDF.</p><p><strong>EF1 (TF1):</strong> 0.10 × RC1 + 0.10 × RC2 + RC3. RC3 vale hasta 4 puntos. <strong>EF2 (TF2):</strong> oral hasta 12 puntos.</p><p><strong>ZB:</strong> TF1 × (TF2 / 12) + TF2 + bono Forms, cuando corresponde. Sin bono, si el oral es 0, ZB es 0. La fórmula ordinaria no establece cómo calcular ZB si el alumno está exonerado.</p><p><strong>Promedio final:</strong> 0.20 × DD1 + 0.50 × DD2 + 0.30 × ZB.</p></details><p class="foot">Fuente: Plan calendario de Cálculo 1, modalidad virtual, ciclo 2026-25-B, páginas 1–3. Simulador independiente, no oficial de la UPC.</p></main>
 <script>
 const $=id=>document.getElementById(id);for(let i=1;i<=6;i++){const wrap=document.createElement('div');wrap.className='row';wrap.innerHTML=`<label for="auto${i}n">Autoevaluación ${i}</label><span class="weight">/20</span><input id="auto${i}n" type="number" min="0" max="20" step="any">`;$('auto'+(i<=3?1:2)).append(wrap)}
 function val(id){const e=$(id);return e.value.trim()!==''&&e.validity.valid&&Number.isFinite(e.valueAsNumber)?e.valueAsNumber:null}const all=(...v)=>v.every(x=>x!==null),cap=x=>Math.min(20,x);const fmt=x=>x===null?'—':x.toFixed(2);function put(id,x){$(id).textContent=fmt(x)}function state(id,text,cls){$(id).textContent=text;$(id).className='status '+cls}
